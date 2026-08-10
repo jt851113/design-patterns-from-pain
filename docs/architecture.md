@@ -6,8 +6,9 @@ This repository is a static-exported Next.js App Router application. It supports
 
 ## Directory responsibilities
 
-- `app/`: routes, layouts, and global CSS. Route files are Server Components unless an isolated browser-side requirement appears later.
-- `app/[locale]/`: locale validation, static locale enumeration, localized landing page, and future pattern URL shape.
+- `app/`: routes, root layouts, and global CSS. Route files are Server Components unless an isolated browser-side requirement appears later.
+- `app/(entry)/`: static `/` language-entry page and its root document layout.
+- `app/[locale]/`: localized root document layout, locale validation, static locale enumeration, localized landing page, and future pattern URL shape.
 - `content/`: local MDX compiled by `@next/mdx`. Current file is only a build smoke fixture, not a chapter contract.
 - `i18n/config.ts`: single typed source for supported locales, default locale, and locale validation.
 - `i18n/routing.ts`: `next-intl` locale-aware navigation helpers.
@@ -16,7 +17,7 @@ This repository is a static-exported Next.js App Router application. It supports
 
 ## Locale routing flow
 
-`/` is a static language-entry page with direct links to `/zh-TW` and `/en`. Locale routes use the required URL segment. `generateStaticParams` enumerates both supported locales, and `dynamicParams = false` prevents unknown locale params from becoming generated pages. The locale layout also validates the segment and calls `notFound()` when unsupported.
+`/` is a static language-entry page with direct links to `/zh-TW` and `/en`. Multiple root layouts keep its document separate from localized documents. Locale routes use the required URL segment, and their root layout renders `<html lang={locale}>`. `generateStaticParams` enumerates both supported locales, and `dynamicParams = false` prevents unknown locale params from becoming generated pages. The locale layout also validates the segment and calls `notFound()` when unsupported.
 
 `next-intl` runs without middleware/Proxy, runtime locale negotiation, cookies, or redirects. Navigation uses helpers from `i18n/routing.ts`; messages load from local JSON files through `i18n/request.ts`.
 
